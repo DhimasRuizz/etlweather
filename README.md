@@ -1,4 +1,4 @@
-ETL Weather Pipeline with Airflow & Astronomer
+## ETL Weather Pipeline with Airflow & Astronomer
 📌 Project Overview
 
 This project demonstrates an ETL (Extract, Transform, Load) pipeline built on Apache Airflow, deployed locally using Astronomer (Astro CLI).
