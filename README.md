@@ -1,45 +1,28 @@
-Overview
-========
+ETL Weather Pipeline with Airflow & Astronomer
+📌 Project Overview
 
-Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
+This project demonstrates an ETL (Extract, Transform, Load) pipeline built on Apache Airflow, deployed locally using Astronomer (Astro CLI).
+The pipeline extracts current weather data from the Open-Meteo API
+, transforms it into a structured format, and loads it into a PostgreSQL database running inside the same Astro environment.
 
-Project Contents
-================
+This setup simulates a production-grade data pipeline, where Airflow handles orchestration, Astronomer provides a managed Airflow environment, and Postgres serves as the data warehouse.
 
-Your Astro project contains the following files and folders:
+⚙️ Pipeline Workflow
 
-- dags: This folder contains the Python files for your Airflow DAGs. By default, this directory includes one example DAG:
-    - `example_astronauts`: This DAG shows a simple ETL pipeline example that queries the list of astronauts currently in space from the Open Notify API and prints a statement for each astronaut. The DAG uses the TaskFlow API to define tasks in Python, and dynamic task mapping to dynamically print a statement for each astronaut. For more on how this DAG works, see our [Getting started tutorial](https://www.astronomer.io/docs/learn/get-started-with-airflow).
-- Dockerfile: This file contains a versioned Astro Runtime Docker image that provides a differentiated Airflow experience. If you want to execute other commands or overrides at runtime, specify them here.
-- include: This folder contains any additional files that you want to include as part of your project. It is empty by default.
-- packages.txt: Install OS-level packages needed for your project by adding them to this file. It is empty by default.
-- requirements.txt: Install Python packages needed for your project by adding them to this file. It is empty by default.
-- plugins: Add custom or community plugins for your project to this file. It is empty by default.
-- airflow_settings.yaml: Use this local-only file to specify Airflow Connections, Variables, and Pools instead of entering them in the Airflow UI as you develop DAGs in this project.
+Extract – Fetches real-time weather data (temperature, windspeed, direction, weather code) from the Open-Meteo API.
 
-Deploy Your Project Locally
-===========================
+Transform – Parses the API JSON response into a structured Python dictionary.
 
-Start Airflow on your local machine by running 'astro dev start'.
+Load – Inserts the processed data into a PostgreSQL table (weather_data) for storage and analysis.
 
-This command will spin up five Docker containers on your machine, each for a different Airflow component:
+🛠️ Tech Stack
 
-- Postgres: Airflow's Metadata Database
-- Scheduler: The Airflow component responsible for monitoring and triggering tasks
-- DAG Processor: The Airflow component responsible for parsing DAGs
-- API Server: The Airflow component responsible for serving the Airflow UI and API
-- Triggerer: The Airflow component responsible for triggering deferred tasks
+Astronomer (Astro CLI) – Local Airflow development & deployment
 
-When all five containers are ready the command will open the browser to the Airflow UI at http://localhost:8080/. You should also be able to access your Postgres Database at 'localhost:5432/postgres' with username 'postgres' and password 'postgres'.
+Apache Airflow – DAG scheduling and task orchestration
 
-Note: If you already have either of the above ports allocated, you can either [stop your existing Docker containers or change the port](https://www.astronomer.io/docs/astro/cli/troubleshoot-locally#ports-are-not-available-for-my-local-airflow-webserver).
+Open-Meteo API – Public weather API (no API key required)
 
-Deploy Your Project to Astronomer
-=================================
+PostgreSQL – Database to persist weather data
 
-If you have an Astronomer account, pushing code to a Deployment on Astronomer is simple. For deploying instructions, refer to Astronomer documentation: https://www.astronomer.io/docs/astro/deploy-code/
-
-Contact
-=======
-
-The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
+Docker – Containerized Airflow + Postgres environment
